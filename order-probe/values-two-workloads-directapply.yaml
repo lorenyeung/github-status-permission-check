@@ -1,0 +1,3 @@
+secondWorkload:
+  enabled: true
+  directApply: true

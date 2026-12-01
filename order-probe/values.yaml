@@ -1,2 +1,5 @@
 replicaCount: 1
 image: registry.k8s.io/pause:3.9
+secondWorkload:
+  enabled: false
+  directApply: false

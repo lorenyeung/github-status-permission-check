@@ -1,0 +1,25 @@
+{{- if .Values.secondWorkload.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-order-probe-b
+  {{- if .Values.secondWorkload.directApply }}
+  annotations:
+    harness.io/direct-apply: "true"
+  {{- end }}
+  labels:
+    app: {{ .Release.Name }}-order-probe-b
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-order-probe-b
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-order-probe-b
+    spec:
+      containers:
+        - name: pause
+          image: {{ .Values.image }}
+{{- end }}
