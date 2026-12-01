@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-probe
+  labels:
+    app: order-probe
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: order-probe
+  template:
+    metadata:
+      labels:
+        app: order-probe
+    spec:
+      containers:
+        - name: pause
+          image: {{ .Values.image }}
