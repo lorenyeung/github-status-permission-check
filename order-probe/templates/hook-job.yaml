@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: order-probe-hook
+  name: {{ .Release.Name }}-order-probe-hook
   annotations:
     helm.sh/hook: pre-upgrade,pre-install
     helm.sh/hook-weight: "0"

@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: order-probe
+  name: {{ .Release.Name }}-order-probe
   labels:
-    app: order-probe
+    app: {{ .Release.Name }}-order-probe
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: order-probe
+      app: {{ .Release.Name }}-order-probe
   template:
     metadata:
       labels:
-        app: order-probe
+        app: {{ .Release.Name }}-order-probe
     spec:
       containers:
         - name: pause

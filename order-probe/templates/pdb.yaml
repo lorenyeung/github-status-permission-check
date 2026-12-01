@@ -1,9 +1,9 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: order-probe
+  name: {{ .Release.Name }}-order-probe
 spec:
   minAvailable: 0
   selector:
     matchLabels:
-      app: order-probe
+      app: {{ .Release.Name }}-order-probe
